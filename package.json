@@ -1,0 +1,19 @@
+{
+  "name": "time-warp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scrub through any website's visual history with a time slider overlay — powered by the Wayback Machine.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/",
+    "lint": "eslint src/",
+    "pack": "node scripts/pack.mjs"
+  },
+  "keywords": ["wayback-machine", "chrome-extension", "history", "archive", "time-slider"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "private-for-now"
+  }
+}

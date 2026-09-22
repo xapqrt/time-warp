@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Time Warp</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <span class="logo">⏳</span>
+        <div>
+          <h1>Time Warp</h1>
+          <p class="sub">Scrub a site's visual history</p>
+        </div>
+      </header>
+
+      <section class="card" id="status-card">
+        <p id="status">Ready</p>
+        <p id="url" class="url" title=""></p>
+      </section>
+
+      <button id="toggle" class="primary" type="button">Open time slider</button>
+      <button id="refresh" class="ghost" type="button">Reload snapshots</button>
+
+      <footer>
+        <a href="https://web.archive.org/" target="_blank" rel="noopener">Wayback Machine</a>
+        <span>·</span>
+        <span>v0.1.0</span>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

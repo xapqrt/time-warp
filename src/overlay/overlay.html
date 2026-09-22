@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Time Warp</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <div id="root" class="tw-root" hidden>
+      <header class="tw-header">
+        <div class="tw-brand">
+          <span class="tw-logo" aria-hidden="true">⏳</span>
+          <strong>Time Warp</strong>
+        </div>
+        <div class="tw-meta">
+          <span id="tw-date" class="tw-date">—</span>
+          <span id="tw-count" class="tw-count"></span>
+        </div>
+        <button id="tw-close" class="tw-close" type="button" title="Close (Esc)" aria-label="Close Time Warp">
+          ×
+        </button>
+      </header>
+
+      <div class="tw-controls">
+        <button id="tw-prev" class="tw-btn" type="button" aria-label="Previous snapshot">‹</button>
+        <div class="tw-slider-wrap">
+          <input
+            id="tw-slider"
+            class="tw-slider"
+            type="range"
+            min="0"
+            max="0"
+            value="0"
+            step="1"
+            aria-label="Scrub through archived snapshots"
+          />
+          <div id="tw-ticks" class="tw-ticks" aria-hidden="true"></div>
+        </div>
+        <button id="tw-next" class="tw-btn" type="button" aria-label="Next snapshot">›</button>
+        <a id="tw-open" class="tw-btn tw-btn-link" href="#" target="_blank" rel="noopener noreferrer" title="Open snapshot in new tab">↗</a>
+      </div>
+
+      <div class="tw-status">
+        <div id="tw-loading" class="tw-loading" hidden>
+          <span class="tw-spinner"></span>
+          Loading snapshots…
+        </div>
+        <div id="tw-empty" class="tw-empty" hidden>
+          <strong>No archived snapshots for this page.</strong>
+          <span
+            >The Wayback Machine hasn't captured this URL yet. Try another site, or
+            <a href="https://web.archive.org/save/" target="_blank" rel="noopener">save it now</a>.</span
+          >
+        </div>
+        <div id="tw-error" class="tw-error" hidden></div>
+      </div>
+    </div>
+    <script type="module" src="overlay.js"></script>
+  </body>
+</html>

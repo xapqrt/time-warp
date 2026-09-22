@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Time Warp",
+  "version": "0.1.0",
+  "description": "View any website as it looked on a specific date. Scrub through a site's visual history with a time slider overlay — powered by the Wayback Machine.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://web.archive.org/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/injector.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "overlay/overlay.html",
+        "overlay/overlay.css",
+        "overlay/overlay.js",
+        "assets/icons/*"
+      ],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}
