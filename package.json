@@ -2,12 +2,12 @@
   "name": "time-warp",
   "version": "0.1.0",
   "private": true,
-  "description": "Scrub through any website's visual history with a time slider overlay \u2014 powered by the Wayback Machine.",
+  "description": "Scrub through any website's visual history with a time slider overlay — powered by the Wayback Machine.",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/",
-    "lint": "eslint src/",
+    "lint": "node scripts/lint.mjs",
     "pack": "node scripts/pack.mjs",
     "verify:sites": "node scripts/verify-sites.mjs"
   },

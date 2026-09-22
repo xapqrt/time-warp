@@ -20,24 +20,15 @@ function isSupported(url) {
   }
 }
 
-function isArchive(url) {
-  try {
-    return new URL(url).hostname.endsWith("web.archive.org");
-  } catch {
-    return false;
-  }
-}
-
 function unwrapArchive(url) {
   try {
     const u = new URL(url);
     if (u.hostname === "web.archive.org" && u.pathname.startsWith("/web/")) {
-      const rest = u.pathname.slice(5); // after /web/
+      const rest = u.pathname.slice("/web/".length);
       const m = rest.match(/^(\d{14})(?:id_|im_|if_)?\/(.*)$/);
       if (m) {
         const orig = m[2] + u.search;
-        if (/^https?:\/\//.test(orig)) return orig;
-        return `https://${orig}`;
+        return /^https?:\/\//.test(orig) ? orig : `https://${orig}`;
       }
     }
   } catch {
@@ -57,9 +48,7 @@ async function refreshSnapshots() {
     });
     if (res?.ok) {
       const n = res.snapshots?.length || 0;
-      statusEl.textContent = n
-        ? `${n} snapshots found`
-        : "No snapshots for this URL";
+      statusEl.textContent = n ? `${n} snapshots found` : "No snapshots for this URL";
     } else {
       statusEl.textContent = res?.error || "CDX request failed";
     }
@@ -86,7 +75,15 @@ async function init() {
     return;
   }
 
-  statusEl.textContent = isArchive(tab.url)
+  const onArchive = (() => {
+    try {
+      return new URL(tab.url).hostname.endsWith("web.archive.org");
+    } catch {
+      return false;
+    }
+  })();
+
+  statusEl.textContent = onArchive
     ? "On an archived page — pick a date"
     : "Ready — load history or open slider";
   await refreshSnapshots();
