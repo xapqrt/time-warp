@@ -1,0 +1,5 @@
+{
+  "wakatime.debug": false,
+  "wakatime.networkTimeoutSeconds": 10,
+  "files.autoSave": "afterDelay"
+}

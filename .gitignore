@@ -6,3 +6,5 @@ dist/
 .env
 .env.*
 .vscode/*.log
+*.vsix
+.DS_Store
