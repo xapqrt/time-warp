@@ -104,17 +104,31 @@ export function archiveReplayUrl(timestamp, original) {
  */
 export async function fetchSnapshots(url, opts = {}) {
   const cdxUrl = buildCdxUrl(url, opts);
-  try {
-    const res = await fetch(cdxUrl, { headers: { Accept: "application/json" } });
-    if (!res.ok) {
-      return { ok: false, snapshots: [], error: `CDX HTTP ${res.status}` };
+  const RETRY_STATUSES = new Set([429, 503]);
+  const MAX_ATTEMPTS = 3;
+  let lastError = "";
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch(cdxUrl, { headers: { Accept: "application/json" } });
+      if (RETRY_STATUSES.has(res.status)) {
+        lastError = `CDX HTTP ${res.status}`;
+        if (attempt < MAX_ATTEMPTS) {
+          await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
+          continue;
+        }
+        return { ok: false, snapshots: [], error: lastError };
+      }
+      if (!res.ok) {
+        return { ok: false, snapshots: [], error: `CDX HTTP ${res.status}` };
+      }
+      const rows = await res.json();
+      const snapshots = parseCdxRows(rows)
+        .filter((s) => s.timestamp)
+        .sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+      return { ok: true, snapshots };
+    } catch (err) {
+      return { ok: false, snapshots: [], error: String(err?.message || err) };
     }
-    const rows = await res.json();
-    const snapshots = parseCdxRows(rows)
-      .filter((s) => s.timestamp)
-      .sort((a, b) => a.timestamp.localeCompare(b.timestamp));
-    return { ok: true, snapshots };
-  } catch (err) {
-    return { ok: false, snapshots: [], error: String(err?.message || err) };
   }
+  return { ok: false, snapshots: [], error: lastError || "CDX failed" };
 }
