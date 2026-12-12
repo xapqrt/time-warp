@@ -4,8 +4,6 @@
 
 > Carnival YSWS bounty project. Chrome extension (Manifest V3).
 
-![Time Warp](docs/screenshot-placeholder.png)
-
 ## Features
 
 - 🔍 **CDX-powered history** — queries the Wayback CDX API for the current tab's URL
