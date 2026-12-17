@@ -280,3 +280,6 @@ body {
     transform: translateY(0);
   }
 }
+
+/* hidden attribute must always win over the display rules above */
+[hidden] { display: none !important; }
