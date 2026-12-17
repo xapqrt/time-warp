@@ -1,3 +1,4 @@
+const SW_TIMEOUT_MS = 4000;
 /**
  * Time Warp overlay controller.
  * Runs inside a sandboxed iframe injected by content/injector.js.
@@ -152,11 +153,14 @@ async function loadFor(url) {
   try {
     // Prefer extension background (caches + has host perms); fall back to in-page fetch
     if (typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
-      result = await chrome.runtime.sendMessage({
-        type: "GET_SNAPSHOTS",
-        url,
-        opts: {},
-      });
+      // Background can hang (e.g. headless/service-worker cold start): race a
+      // timeout and fall back to the in-page fetch so the panel never stalls.
+      result = await Promise.race([
+        chrome.runtime.sendMessage({ type: "GET_SNAPSHOTS", url, opts: {} }),
+        new Promise((_, rej) =>
+          setTimeout(() => rej(new Error("background timeout")), SW_TIMEOUT_MS),
+        ),
+      ]).catch(() => fetchSnapshots(url));
     } else {
       result = await fetchSnapshots(url);
     }
@@ -230,6 +234,13 @@ els.slider.addEventListener("input", () => {
   index = Number(els.slider.value) || 0;
   render();
   navigateToCurrent();
+});
+
+// Open must reflect the CURRENT slider position, not a stale render
+els.open.addEventListener("click", () => {
+  const i = Math.max(0, Math.min(snapshots.length - 1, Number(els.slider.value) || 0));
+  const s = snapshots[i];
+  if (s) els.open.href = archiveReplayUrl(s.timestamp, s.original || pageUrl);
 });
 
 els.prev.addEventListener("click", () => step(-1));
