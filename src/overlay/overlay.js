@@ -1,4 +1,6 @@
 const SW_TIMEOUT_MS = 4000;
+// Generation counter: only the newest loadFor may write shared overlay state
+let loadSeq = 0;
 /**
  * Time Warp overlay controller.
  * Runs inside a sandboxed iframe injected by content/injector.js.
@@ -144,6 +146,7 @@ async function loadFor(url) {
     return;
   }
 
+  const seq = ++loadSeq;
   pageUrl = url;
   setLoading(true);
   setEmpty(false);
@@ -165,11 +168,13 @@ async function loadFor(url) {
       result = await fetchSnapshots(url);
     }
   } catch (err) {
+    if (seq !== loadSeq) return;
     setError(`Failed to reach the Wayback Machine: ${err?.message || err}`);
     setLoading(false);
     return;
   }
 
+  if (seq !== loadSeq) return; // a newer loadFor took over
   setLoading(false);
 
   if (!result?.ok) {
